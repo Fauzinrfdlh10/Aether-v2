@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { dockLinks, profile } from '../data/content'
 import { contactIcon } from '../lib/icons'
 
@@ -28,6 +29,21 @@ const items: DockItem[] = [
 ]
 
 export default function Dock() {
+  const [hidden, setHidden] = useState(false)
+
+  // Di section penutup dock memudar agar tidak menutupi tombol, marquee, atau footer.
+  useEffect(() => {
+    const closing = document.getElementById('closing')
+    if (!closing || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setHidden(entry.intersectionRatio >= 0.35),
+      { threshold: [0, 0.35, 0.5, 1] },
+    )
+    observer.observe(closing)
+    return () => observer.disconnect()
+  }, [])
+
   // Hanya link yang benar-benar ada yang ditampilkan.
   const visible = items.filter((item) => item.href.length > 0)
   if (visible.length === 0) return null
@@ -35,7 +51,11 @@ export default function Dock() {
   return (
     <aside
       aria-label="Ikon sosial"
-      className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2"
+      aria-hidden={hidden || undefined}
+      inert={hidden}
+      className={`fixed bottom-4 left-1/2 z-40 -translate-x-1/2 transition-all duration-500 ${
+        hidden ? 'pointer-events-none translate-y-3 opacity-0' : 'opacity-100'
+      }`}
     >
       <ul className="flex items-center gap-1.5 rounded-full border border-line bg-[rgb(9_1_2_/_0.45)] p-1.5 backdrop-blur-md">
         {visible.map((item) => (

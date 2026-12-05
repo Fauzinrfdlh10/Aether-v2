@@ -281,6 +281,17 @@ export const dockLinks = {
 
 export const footerNote = 'Dibangun dengan React, TypeScript, dan GSAP'
 
+/** Section penutup sebelum batas akhir halaman. */
+export const closing = {
+  thanks: 'Terima kasih,',
+  /** Dua baris judul besar; tanda ✦ ditambahkan di komponen. */
+  titleLines: ['SAMPAI', 'JUMPA'],
+  invite: 'Mari wujudkan ide Anda menjadi website yang rapi, cepat, dan nyaman dipakai.',
+  primaryCta: 'Hubungi saya',
+  secondaryCta: 'Kembali ke atas',
+  marquee: 'FULL STACK DEVELOPER ✦ WEB DESIGNER ✦ D4 INFORMATIKA ✦ ULBI ✦',
+}
+
 /**
  * Menu navbar otomatis: section yang datanya kosong tidak ditampilkan,
  * baik section maupun item menunya. Isi datanya, menu muncul kembali.

@@ -14,7 +14,7 @@ import Skills from './sections/Skills'
 import Experience from './sections/Experience'
 import Gallery from './sections/Gallery'
 import Contact from './sections/Contact'
-import Footer from './sections/Footer'
+import Closing from './sections/Closing'
 
 export default function App() {
   useSmoothScroll()
@@ -38,9 +38,7 @@ export default function App() {
         <Experience />
         <Gallery />
         <Contact />
-        <Footer />
-        {/* Ruang kosong 100vh: foto latar tampil penuh */}
-        <div aria-hidden="true" className="h-screen" />
+        <Closing />
       </main>
     </>
   )
