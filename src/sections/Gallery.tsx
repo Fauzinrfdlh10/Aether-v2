@@ -20,7 +20,7 @@ export default function Gallery() {
               alt={item.subtitle ? `${item.title} — ${item.subtitle}` : item.title}
               label="Foto kegiatan"
               className="aspect-[4/3] w-full"
-              imgClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+              imgClassName="transition-transform duration-700 mouse:group-hover:scale-[1.04]"
             />
             <figcaption className="px-1 pt-3 pb-1">
               <div className="flex items-start justify-between gap-2">

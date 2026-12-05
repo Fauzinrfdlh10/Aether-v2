@@ -18,12 +18,12 @@ export default function Projects() {
               href={projectsArchiveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase transition-colors hover:text-accent"
+              className="group inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase transition-colors mouse:hover:text-accent"
             >
               Explore all projects
               <FiArrowUpRight
                 aria-hidden="true"
-                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform mouse:group-hover:translate-x-0.5 mouse:group-hover:-translate-y-0.5"
               />
             </a>
           ) : null
@@ -66,7 +66,7 @@ export default function Projects() {
 
                 <span
                   aria-hidden="true"
-                  className="mt-4 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white"
+                  className="mt-4 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors mouse:group-hover:border-accent mouse:group-hover:bg-accent mouse:group-hover:text-white"
                 >
                   <FiArrowUpRight />
                 </span>

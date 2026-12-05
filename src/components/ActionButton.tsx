@@ -23,7 +23,7 @@ export default function ActionButton({
   if (!href) {
     return (
       <span
-        className={`${classes} cursor-not-allowed border-line/60 text-muted/50 hover:bg-transparent`}
+        className={`${classes} cursor-not-allowed border-line/60 text-muted/50 mouse:hover:bg-transparent`}
         aria-disabled="true"
         title={emptyNote}
       >

@@ -18,9 +18,10 @@ export default function Skills() {
             {skills.map((skill) => (
               <div
                 key={skill.name}
-                className="group flex flex-col items-center gap-1.5 rounded-[8px] border border-transparent px-1 py-2.5 transition-colors hover:border-line hover:bg-white/[0.03]"
+                data-skill-item
+                className="group flex flex-col items-center gap-1.5 rounded-[8px] border border-transparent px-1 py-2.5 transition-colors mouse:hover:border-line mouse:hover:bg-white/[0.03]"
               >
-                <span className="grid aspect-square w-full max-w-[46px] place-items-center rounded-[8px] border border-line bg-[rgb(225_11_44_/_0.1)] text-lg text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+                <span className="grid aspect-square w-full max-w-[46px] place-items-center rounded-[8px] border border-line bg-[rgb(225_11_44_/_0.1)] text-lg text-accent transition-colors mouse:group-hover:bg-accent mouse:group-hover:text-white">
                   {skillIcon(skill.name)}
                 </span>
                 <span className="line-clamp-2 text-center text-[10px] leading-tight font-semibold tracking-[0.08em] text-muted uppercase">

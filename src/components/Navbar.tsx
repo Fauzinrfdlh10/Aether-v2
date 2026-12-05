@@ -48,7 +48,7 @@ export default function Navbar() {
                   href={`#${item.id}`}
                   aria-current={isActive ? 'true' : undefined}
                   className={`block rounded-full px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors lg:text-[10.5px] ${
-                    isActive ? 'bg-accent text-white' : 'text-muted hover:text-white'
+                    isActive ? 'bg-accent text-white' : 'text-muted mouse:hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -66,7 +66,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? 'Tutup menu' : 'Buka menu'}
-          className="grid h-8 w-8 place-items-center rounded-full border border-line text-white transition-colors hover:bg-accent md:hidden"
+          className="grid h-8 w-8 place-items-center rounded-full border border-line text-white transition-colors mouse:hover:bg-accent md:hidden"
         >
           {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>

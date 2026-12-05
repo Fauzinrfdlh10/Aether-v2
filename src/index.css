@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Hover hanya aktif di perangkat dengan penunjuk presisi (mouse). */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
 @theme {
   --color-bg: #120203;
   --color-bg-red: #6e0006;
@@ -78,9 +81,12 @@ body {
     background 0.35s ease;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: rgb(225 11 44 / 0.45);
+/* Hover kartu & tombol hanya untuk mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgb(225 11 44 / 0.45);
+  }
 }
 
 .btn {
@@ -103,9 +109,11 @@ body {
     color 0.3s ease;
 }
 
-.btn:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
 }
 
 .btn-muted {

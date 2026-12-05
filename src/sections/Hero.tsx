@@ -1,14 +1,64 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
 import { FiArrowUpRight, FiDownload, FiMapPin } from 'react-icons/fi'
 import { profile } from '../data/content'
 import ActionButton from '../components/ActionButton'
+import CountUp from '../components/CountUp'
 import IdCard from '../components/IdCard'
 
 export default function Hero() {
   const [aboutOpen, setAboutOpen] = useState(false)
+  const rootRef = useRef<HTMLElement>(null)
+
+  // Intro hero sekali saat dibuka: total di bawah 1,5 detik.
+  useGSAP(
+    () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+      const mobile = window.innerWidth < 768
+      const first = rootRef.current?.querySelector<HTMLElement>('[data-hero-first]')
+      const lines = gsap.utils.toArray<HTMLElement>('[data-hero-line]', rootRef.current)
+      const follow = gsap.utils
+        .toArray<HTMLElement>('[data-hero-follow]', rootRef.current)
+        .filter((element) => element.offsetParent !== null)
+
+      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+      if (first) {
+        timeline.from(
+          first,
+          { opacity: 0, y: -6, rotate: -7, duration: 0.4, clearProps: 'transform,opacity' },
+          0,
+        )
+      }
+      if (lines.length > 0) {
+        timeline.from(
+          lines,
+          { yPercent: 110, duration: 0.55, stagger: 0.08, clearProps: 'transform' },
+          0.08,
+        )
+      }
+      if (follow.length > 0) {
+        timeline.from(
+          follow,
+          {
+            y: mobile ? 12 : 18,
+            opacity: 0,
+            duration: 0.42,
+            stagger: 0.06,
+            clearProps: 'transform,opacity',
+          },
+          0.36,
+        )
+      }
+    },
+    { scope: rootRef },
+  )
 
   return (
     <section
+      ref={rootRef}
       id="hero"
       className="relative flex min-h-[100svh] w-full items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-24"
     >
@@ -32,24 +82,23 @@ export default function Hero() {
         {/* KIRI — nama dan ringkasan */}
         <div className="relative z-10 max-w-[420px]">
           <p
-            data-reveal
+            data-hero-first
             className="font-script -rotate-2 text-xl leading-none text-white/85 hero-shadow sm:text-2xl"
           >
             {profile.heroFirstName}
           </p>
 
-          <h1
-            data-reveal
-            className="mt-1 font-display text-[clamp(2.9rem,6.2vw,5.6rem)] leading-[0.86] tracking-tight uppercase hero-shadow"
-          >
+          <h1 className="mt-1 font-display text-[clamp(2.9rem,6.2vw,5.6rem)] leading-[0.86] tracking-tight uppercase hero-shadow">
             {profile.heroNameLines.map((line) => (
-              <span key={line} className="block">
-                {line}
+              <span key={line} className="block overflow-hidden">
+                <span data-hero-line className="block">
+                  {line}
+                </span>
               </span>
             ))}
           </h1>
 
-          <div data-reveal className="mt-3 space-y-0.5">
+          <div data-hero-follow className="mt-3 space-y-0.5">
             {profile.roles.map((role) => (
               <p
                 key={role}
@@ -62,7 +111,7 @@ export default function Hero() {
 
           <p
             id="hero-about"
-            data-reveal
+            data-hero-follow
             className={`hero-about mt-4 max-w-[86%] text-[12px] leading-relaxed text-white/80 hero-shadow sm:max-w-[44ch] sm:text-[13px] ${aboutOpen ? 'hero-about-open' : ''}`}
           >
             {profile.about}
@@ -70,6 +119,7 @@ export default function Hero() {
 
           <button
             type="button"
+            data-hero-follow
             onClick={() => setAboutOpen((value) => !value)}
             aria-expanded={aboutOpen}
             aria-controls="hero-about"
@@ -78,7 +128,7 @@ export default function Hero() {
             {aboutOpen ? 'Tutup' : 'Baca selengkapnya'}
           </button>
 
-          <div data-reveal className="mt-5 flex flex-wrap items-center gap-2.5">
+          <div data-hero-follow className="mt-5 flex flex-wrap items-center gap-2.5">
             <ActionButton href="#contact">
               Get in touch
               <FiArrowUpRight aria-hidden="true" className="text-sm" />
@@ -94,7 +144,7 @@ export default function Hero() {
           </div>
 
           <p
-            data-reveal
+            data-hero-follow
             className="hero-location mt-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-[rgb(12_2_3_/_0.35)] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white/70 uppercase backdrop-blur-sm"
           >
             <FiMapPin aria-hidden="true" className="text-accent" />
@@ -107,12 +157,12 @@ export default function Hero() {
 
         {/* KANAN — kartu ID, kutipan, statistik */}
         <div className="relative z-10 flex flex-col gap-3.5">
-          <div data-reveal className="hidden justify-center lg:flex">
+          <div data-hero-follow className="hidden justify-center lg:flex">
             <IdCard />
           </div>
 
           <div
-            data-reveal
+            data-hero-follow
             className="hidden rounded-[10px] border border-line bg-[rgb(18_4_5_/_0.5)] px-4 py-3 backdrop-blur-md md:block"
           >
             <p className="text-[12px] leading-relaxed text-white/85">
@@ -122,7 +172,7 @@ export default function Hero() {
 
           <div className="flex items-end justify-between gap-3 lg:block">
             <div
-              data-reveal
+              data-hero-follow
               className="grid flex-1 gap-2.5"
               style={{
                 gridTemplateColumns: `repeat(${Math.max(profile.stats.length, 1)}, minmax(0, 1fr))`,
@@ -131,7 +181,7 @@ export default function Hero() {
               {profile.stats.map((stat) => (
                 <div key={stat.label}>
                   <p className="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] leading-none text-accent hero-shadow">
-                    {stat.value}
+                    <CountUp value={stat.value} />
                   </p>
                   <p className="mt-1 text-[10px] leading-tight font-semibold tracking-[0.12em] text-white/70 uppercase">
                     {stat.label}
@@ -140,7 +190,7 @@ export default function Hero() {
               ))}
             </div>
 
-            <div data-reveal className="shrink-0 lg:hidden">
+            <div data-hero-follow className="shrink-0 lg:hidden">
               <IdCard compact />
             </div>
           </div>

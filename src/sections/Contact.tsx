@@ -45,7 +45,7 @@ export default function Contact() {
                   href={link.href}
                   target={link.href.startsWith('http') ? '_blank' : undefined}
                   rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="group flex items-center gap-2.5 rounded-[8px] px-1 py-1 transition-colors hover:bg-white/[0.04]"
+                  className="group flex items-center gap-2.5 rounded-[8px] px-1 py-1 transition-colors mouse:hover:bg-white/[0.04]"
                 >
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-[13px] text-accent">
                     {contactIcon(link.icon)}
@@ -58,7 +58,7 @@ export default function Contact() {
                   </span>
                   <FiArrowUpRight
                     aria-hidden="true"
-                    className="ml-auto shrink-0 text-muted transition-colors group-hover:text-accent"
+                    className="ml-auto shrink-0 text-muted transition-colors mouse:group-hover:text-accent"
                   />
                 </a>
               </li>
