@@ -1,13 +1,16 @@
+import { useState } from 'react'
 import { FiArrowUpRight, FiDownload, FiMapPin } from 'react-icons/fi'
 import { profile } from '../data/content'
 import ActionButton from '../components/ActionButton'
 import IdCard from '../components/IdCard'
 
 export default function Hero() {
+  const [aboutOpen, setAboutOpen] = useState(false)
+
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full items-center overflow-hidden pt-24 pb-24"
+      className="relative flex min-h-[100svh] w-full items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-24"
     >
       {/* Nama raksasa samar di belakang */}
       <div
@@ -19,7 +22,13 @@ export default function Hero() {
         </span>
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-8 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-4">
+      {/* Scrim kiri untuk HP: teks terbaca, sisi wajah kanan tetap terlihat. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-[linear-gradient(90deg,rgb(18_2_3_/_0.82)_0%,rgb(18_2_3_/_0.55)_38%,transparent_72%)] lg:hidden"
+      />
+
+      <div className="mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-6 px-5 sm:gap-8 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-4">
         {/* KIRI — nama dan ringkasan */}
         <div className="relative z-10 max-w-[420px]">
           <p
@@ -44,7 +53,7 @@ export default function Hero() {
             {profile.roles.map((role) => (
               <p
                 key={role}
-                className="text-[10px] font-semibold tracking-[0.2em] text-accent uppercase hero-shadow sm:text-[11px]"
+                className="text-[11px] font-semibold tracking-[0.2em] text-accent-soft uppercase hero-shadow sm:text-[12px]"
               >
                 {role}
               </p>
@@ -52,11 +61,22 @@ export default function Hero() {
           </div>
 
           <p
+            id="hero-about"
             data-reveal
-            className="mt-4 line-clamp-4 max-w-[44ch] text-[12px] leading-relaxed text-white/80 hero-shadow sm:text-[13px] lg:line-clamp-5"
+            className={`hero-about mt-4 max-w-[86%] text-[12px] leading-relaxed text-white/80 hero-shadow sm:max-w-[44ch] sm:text-[13px] ${aboutOpen ? 'hero-about-open' : ''}`}
           >
             {profile.about}
           </p>
+
+          <button
+            type="button"
+            onClick={() => setAboutOpen((value) => !value)}
+            aria-expanded={aboutOpen}
+            aria-controls="hero-about"
+            className="hero-about-toggle mt-1.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-accent-soft uppercase underline decoration-accent-soft/40 underline-offset-4"
+          >
+            {aboutOpen ? 'Tutup' : 'Baca selengkapnya'}
+          </button>
 
           <div data-reveal className="mt-5 flex flex-wrap items-center gap-2.5">
             <ActionButton href="#contact">
@@ -75,7 +95,7 @@ export default function Hero() {
 
           <p
             data-reveal
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-[rgb(12_2_3_/_0.35)] px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-white/70 uppercase backdrop-blur-sm"
+            className="hero-location mt-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-[rgb(12_2_3_/_0.35)] px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white/70 uppercase backdrop-blur-sm"
           >
             <FiMapPin aria-hidden="true" className="text-accent" />
             {profile.location}
@@ -100,23 +120,29 @@ export default function Hero() {
             </p>
           </div>
 
-          <div
-            data-reveal
-            className="grid gap-2.5"
-            style={{
-              gridTemplateColumns: `repeat(${Math.max(profile.stats.length, 1)}, minmax(0, 1fr))`,
-            }}
-          >
-            {profile.stats.map((stat) => (
-              <div key={stat.label}>
-                <p className="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] leading-none text-accent hero-shadow">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-[8px] leading-tight font-semibold tracking-[0.12em] text-white/65 uppercase">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+          <div className="flex items-end justify-between gap-3 lg:block">
+            <div
+              data-reveal
+              className="grid flex-1 gap-2.5"
+              style={{
+                gridTemplateColumns: `repeat(${Math.max(profile.stats.length, 1)}, minmax(0, 1fr))`,
+              }}
+            >
+              {profile.stats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] leading-none text-accent hero-shadow">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-[10px] leading-tight font-semibold tracking-[0.12em] text-white/70 uppercase">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div data-reveal className="shrink-0 lg:hidden">
+              <IdCard compact />
+            </div>
           </div>
         </div>
       </div>

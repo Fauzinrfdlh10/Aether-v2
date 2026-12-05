@@ -85,6 +85,19 @@ export default function ScrollBackground() {
       return true
     }
 
+    /**
+     * Titik fokus horizontal. Di layar portrait, frame 16:9 terpotong di kiri
+     * dan kanan. Frame awal wajahnya di tengah; mulai frame 56 kamera mendekat
+     * dan tangan muncul di kiri, jadi fokus digeser perlahan ke kiri agar
+     * wajah dan tangan sama-sama terlihat.
+     */
+    const focalX = (index: number) => {
+      const portrait = canvas.height > canvas.width
+      if (!portrait) return 0.5
+      const shift = Math.min(Math.max((index - 55) / 40, 0), 1)
+      return 0.5 - 0.08 * shift
+    }
+
     const drawFrame = (index: number) => {
       const img = bitmaps.get(index)
       if (!img) return
@@ -94,7 +107,13 @@ export default function ScrollBackground() {
       // Mengubah ukuran canvas mereset pengaturan ini, jadi diset saat menggambar.
       ctx.imageSmoothingEnabled = true
       ctx.imageSmoothingQuality = 'high'
-      ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h)
+      ctx.drawImage(
+        img,
+        (canvas.width - w) * focalX(index),
+        (canvas.height - h) / 2,
+        w,
+        h,
+      )
       lastDrawn = index
     }
 

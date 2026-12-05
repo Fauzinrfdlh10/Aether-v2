@@ -16,9 +16,9 @@ function CircularText() {
         <path id="idcard-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
       </defs>
       <text
-        fill="rgb(255 255 255 / 0.5)"
-        fontSize="6"
-        letterSpacing="2.1"
+        fill="rgb(255 255 255 / 0.8)"
+        fontSize="9"
+        letterSpacing="1.4"
         style={{ fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}
       >
         <textPath href="#idcard-circle" startOffset="0">
@@ -30,7 +30,32 @@ function CircularText() {
   )
 }
 
-export default function IdCard() {
+function CompactIdCard() {
+  return (
+    <div className="flex items-center gap-2 rounded-[10px] border border-white/15 bg-[rgb(16_3_4_/_0.78)] py-1.5 pr-3 pl-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.4)] backdrop-blur-md">
+      <MediaFrame
+        src="/images/idcard.webp"
+        alt={`Foto ${profile.nickname}`}
+        label="Foto kartu ID"
+        className="aspect-[3/4] w-9 shrink-0"
+      />
+
+      <div className="min-w-0">
+        <p className="text-[8px] font-semibold tracking-[0.16em] text-white/60 uppercase">
+          Portfolio ID
+        </p>
+        <p className="mt-0.5 font-display text-[14px] leading-none tracking-wide uppercase">
+          {profile.nickname}
+        </p>
+        <p className="mt-0.5 text-[9px] font-semibold tracking-[0.12em] text-accent-soft uppercase">
+          {profile.profession}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function FullIdCard() {
   const rootRef = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(true)
 
@@ -66,7 +91,7 @@ export default function IdCard() {
         {/* Badan kartu */}
         <div className="relative z-10 mt-1 rounded-[10px] border border-white/15 bg-[rgb(16_3_4_/_0.78)] p-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-md">
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-[6.5px] font-semibold tracking-[0.22em] text-white/50 uppercase">
+            <span className="text-[8px] font-semibold tracking-[0.18em] text-white/60 uppercase">
               Portfolio ID
             </span>
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -82,7 +107,7 @@ export default function IdCard() {
           <p className="mt-2 font-display text-[16px] leading-none tracking-wide uppercase">
             {profile.nickname}
           </p>
-          <p className="mt-0.5 text-[7.5px] font-semibold tracking-[0.16em] text-accent uppercase">
+          <p className="mt-0.5 text-[9px] font-semibold tracking-[0.14em] text-accent-soft uppercase">
             {profile.profession}
           </p>
 
@@ -96,8 +121,8 @@ export default function IdCard() {
                 />
               ))}
             </div>
-            <span className="text-[6.5px] tracking-[0.14em] text-white/40 uppercase">
-              ID · 2027
+            <span className="text-[8px] tracking-[0.12em] text-white/60 uppercase">
+              ID · 2026
             </span>
           </div>
         </div>
@@ -109,4 +134,13 @@ export default function IdCard() {
       </div>
     </div>
   )
+}
+
+interface IdCardProps {
+  /** Versi kecil untuk HP/tablet: tanpa tali dan teks melingkar. */
+  compact?: boolean
+}
+
+export default function IdCard({ compact = false }: IdCardProps) {
+  return compact ? <CompactIdCard /> : <FullIdCard />
 }

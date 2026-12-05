@@ -47,7 +47,7 @@ export default function MediaFrame({
           }}
         >
           <FiImage aria-hidden="true" className="text-lg text-accent/50" />
-          <span className="text-[9px] leading-tight font-semibold tracking-[0.16em] text-muted/70 uppercase">
+          <span className="text-[10px] leading-tight font-semibold tracking-[0.16em] text-muted/70 uppercase">
             {label}
           </span>
         </div>

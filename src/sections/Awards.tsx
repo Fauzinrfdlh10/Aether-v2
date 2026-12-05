@@ -31,7 +31,7 @@ export default function Awards() {
                   {award.title}
                 </h3>
               </div>
-              <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-accent uppercase">
+              <p className="mt-1 text-[11px] font-semibold tracking-[0.14em] text-accent-soft uppercase">
                 {award.giver}
               </p>
             </div>

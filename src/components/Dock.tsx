@@ -47,7 +47,7 @@ export default function Dock() {
               aria-label={item.label}
               className="group relative grid h-8 w-8 place-items-center rounded-full border border-line bg-[rgb(10_2_3_/_0.5)] text-muted backdrop-blur-md transition duration-300 hover:scale-110 hover:border-accent hover:bg-accent hover:text-white"
             >
-              <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-accent px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.08em] whitespace-nowrap text-white uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+              <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 rounded bg-accent px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] whitespace-nowrap text-white uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                 {item.label}
               </span>
               <span aria-hidden="true" className="text-[14px]">

@@ -13,7 +13,7 @@ import { contactIcon } from '../lib/icons'
 
 function SubTitle({ children }: { children: ReactNode }) {
   return (
-    <h3 className="mb-3 flex items-center gap-2 text-[10px] font-bold tracking-[0.16em] text-accent uppercase">
+    <h3 className="mb-3 flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-accent-soft uppercase">
       <span aria-hidden="true" className="block h-1 w-1 bg-accent" />
       {children}
     </h3>
@@ -31,7 +31,7 @@ function Timeline({ items }: { items: TimelineItem[] }) {
                 {item.title}
               </h4>
             </span>
-            <span className="text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap text-accent uppercase">
+            <span className="text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-accent-soft uppercase">
               {item.period}
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function Experience() {
                       <h4 className="text-[12px] font-bold tracking-[0.05em] text-white uppercase">
                         {item.title}
                       </h4>
-                      <span className="text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap text-accent uppercase">
+                      <span className="text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-accent-soft uppercase">
                         {item.period}
                       </span>
                     </div>

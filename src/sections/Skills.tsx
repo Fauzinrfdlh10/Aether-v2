@@ -23,7 +23,7 @@ export default function Skills() {
                 <span className="grid aspect-square w-full max-w-[46px] place-items-center rounded-[8px] border border-line bg-[rgb(225_11_44_/_0.1)] text-lg text-accent transition-colors group-hover:bg-accent group-hover:text-white">
                   {skillIcon(skill.name)}
                 </span>
-                <span className="line-clamp-2 text-center text-[9px] leading-tight font-semibold tracking-[0.08em] text-muted uppercase">
+                <span className="line-clamp-2 text-center text-[10px] leading-tight font-semibold tracking-[0.08em] text-muted uppercase">
                   {skill.name}
                 </span>
               </div>
@@ -56,7 +56,7 @@ export default function Skills() {
             <p className="font-display text-lg leading-none tracking-wide uppercase">
               {profile.shortName}
             </p>
-            <p className="mt-1 text-[9px] font-semibold tracking-[0.16em] text-white/60 uppercase">
+            <p className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-white/70 uppercase">
               {profile.roles[0]}
             </p>
           </div>

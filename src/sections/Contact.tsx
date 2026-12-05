@@ -51,7 +51,7 @@ export default function Contact() {
                     {contactIcon(link.icon)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[9px] font-semibold tracking-[0.16em] text-muted uppercase">
+                    <span className="block text-[10px] font-semibold tracking-[0.16em] text-muted uppercase">
                       {link.label}
                     </span>
                     <span className="block truncate text-[12px] text-white">{link.value}</span>
@@ -70,7 +70,7 @@ export default function Contact() {
                   {contactIcon('location')}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[9px] font-semibold tracking-[0.16em] text-muted uppercase">
+                  <span className="block text-[10px] font-semibold tracking-[0.16em] text-muted uppercase">
                     {location.label}
                   </span>
                   <span className="block truncate text-[12px] text-white">{location.value}</span>
@@ -85,7 +85,7 @@ export default function Contact() {
               src="/images/contact.svg"
               alt="Ilustrasi pratinjau tampilan website portofolio"
               label="Pratinjau website"
-              className="aspect-[3/4] w-full lg:aspect-auto lg:h-full"
+              className="mx-auto aspect-[3/4] w-full max-w-[280px] lg:max-w-none"
             />
           </div>
         </div>

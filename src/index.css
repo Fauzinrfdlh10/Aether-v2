@@ -4,6 +4,8 @@
   --color-bg: #120203;
   --color-bg-red: #6e0006;
   --color-accent: #e10b2c;
+  /* Merah lebih terang khusus teks kecil (kontras >= 4.5:1 di latar gelap). */
+  --color-accent-soft: #ff6b7d;
   --color-card: rgb(20 5 6 / 0.46);
   --color-line: rgb(255 255 255 / 0.07);
   --color-text: #ffffff;
@@ -175,6 +177,29 @@ body {
   .backdrop-blur-md {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+/* HP pendek: ringkas paragraf hero agar kartu ID tetap terlihat di layar pertama. */
+.hero-about-toggle {
+  display: none;
+}
+
+@media (max-width: 767px) and (max-height: 760px) {
+  .hero-about:not(.hero-about-open) {
+    max-height: 3.7rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  }
+
+  .hero-about-toggle {
+    display: inline-block;
+  }
+
+  /* Dock bawah menutupi chip lokasi; lokasi tetap ada di section Contact. */
+  .hero-location {
+    display: none;
   }
 }
 
