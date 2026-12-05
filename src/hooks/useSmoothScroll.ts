@@ -1,26 +1,29 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import gsap from 'gsap'
 import { setLenis } from '../lib/scroll'
 
 /**
- * Scroll halus dengan Lenis.
- * Dimatikan bila pengguna meminta gerak minimal (prefers-reduced-motion).
+ * Scroll halus dengan Lenis, disinkronkan ke GSAP ticker (satu loop).
+ * Dimatikan di layar sentuh (pakai scroll bawaan) dan saat
+ * prefers-reduced-motion aktif.
  */
 export function useSmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches
+    if (reduce || touch) return
 
-    // Offset -84px: judul section tidak tertutup navbar kapsul.
     const lenis = new Lenis({ anchors: true })
     setLenis(lenis)
 
-    let id = requestAnimationFrame(function raf(t) {
-      lenis.raf(t)
-      id = requestAnimationFrame(raf)
-    })
+    const tick = (time: number) => {
+      lenis.raf(time * 1000)
+    }
+    gsap.ticker.add(tick)
 
     return () => {
-      cancelAnimationFrame(id)
+      gsap.ticker.remove(tick)
       setLenis(null)
       lenis.destroy()
     }

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/content'
 import MediaFrame from './MediaFrame'
 
@@ -30,8 +31,22 @@ function CircularText() {
 }
 
 export default function IdCard() {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(true)
+
+  // Hentikan ayunan & teks berputar saat kartu tidak terlihat.
+  useEffect(() => {
+    const el = rootRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0,
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="relative w-[186px]">
+    <div ref={rootRef} className={`relative w-[186px] ${inView ? '' : 'anim-paused'}`}>
       {/* Kartu ID berayun dengan tali merah */}
       <div className="swinging relative">
         {/* Tali merah tebal */}

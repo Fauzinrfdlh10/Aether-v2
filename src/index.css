@@ -41,8 +41,16 @@ body {
   color: #fff;
 }
 
-/* ---------- Latar sementara (dipakai bila pose.mp4 belum ada) ---------- */
+/* Latar sementara (tampil sebelum frame pertama siap) */
 .bg-fallback {
+  background:
+    radial-gradient(ellipse at 50% 45%, #8a0309 0%, #4a0105 45%, #120203 100%);
+}
+
+/* Kanvas latar: 100lvh agar tidak ikut berubah saat address bar HP muncul. */
+.bg-canvas {
+  height: 100vh;
+  height: 100lvh;
   background:
     radial-gradient(ellipse at 50% 45%, #8a0309 0%, #4a0105 45%, #120203 100%);
 }
@@ -57,8 +65,8 @@ body {
 /* ---------- Komponen dasar ---------- */
 .card {
   background: var(--color-card);
-  backdrop-filter: blur(14px) saturate(115%);
-  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(10px) saturate(110%);
+  backdrop-filter: blur(10px) saturate(110%);
   border: 1px solid var(--color-line);
   border-radius: 10px;
   padding: 20px;
@@ -132,6 +140,12 @@ body {
   transform-origin: center;
 }
 
+/* Animasi berhenti total saat elemennya di luar layar. */
+.anim-paused .swinging,
+.anim-paused .spinning {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -146,6 +160,21 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* HP: blur latar dimatikan (beban repaint besar), ganti latar lebih pekat. */
+@media (max-width: 767px) {
+  .card {
+    background: rgb(20 5 6 / 0.62);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .backdrop-blur-sm,
+  .backdrop-blur-md {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
