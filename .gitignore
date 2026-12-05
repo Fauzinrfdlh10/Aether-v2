@@ -37,3 +37,6 @@ dist-ssr
 .env.*
 !.env.example
 uji.jpeg
+
+# Vercel
+.vercel
