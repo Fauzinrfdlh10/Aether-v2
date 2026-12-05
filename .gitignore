@@ -7,7 +7,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
+bower_components
+.psci_modules
+.spago
+
+# Generated files
+.psci
+output
 dist
 dist-ssr
 *.local
