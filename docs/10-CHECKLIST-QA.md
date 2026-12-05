@@ -1,0 +1,12 @@
+# 10 - Checklist
+- [ ] npm run build tanpa error
+- [ ] Tidak ada error di console browser
+- [ ] Pose foto berubah halus saat scroll naik dan turun
+- [ ] Semua menu navbar menuju section yang benar dan menyala
+- [ ] Semua link dock, kontak, proyek, dan CV berfungsi
+- [ ] Teks terbaca di atas foto
+- [ ] Rapi di 360, 768, 1280, 1920 px tanpa scroll samping
+- [ ] Kursor khusus tidak muncul di HP
+- [ ] Gambar berformat webp dan punya alt
+- [ ] Tidak ada [ISI] yang tertinggal atau data karangan
+- [ ] Title, deskripsi, dan favicon sudah diganti

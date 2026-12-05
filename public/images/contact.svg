@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img">
+  <defs>
+    <linearGradient id="c1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7a0309"/>
+      <stop offset="55%" stop-color="#330104"/>
+      <stop offset="100%" stop-color="#120203"/>
+    </linearGradient>
+    <radialGradient id="c1-glow" cx="50%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#e10b2c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e10b2c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c1-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#c1-bg)"/>
+  <rect width="600" height="800" fill="url(#c1-grid)"/>
+  <ellipse cx="300" cy="150" rx="360" ry="320" fill="url(#c1-glow)"/>
+
+  <!-- Laptop -->
+  <g transform="translate(40 250)">
+    <rect x="0" y="0" width="460" height="300" rx="12" fill="#0d0203" fill-opacity="0.9" stroke="#ffffff" stroke-opacity="0.28" stroke-width="4"/>
+    <rect x="16" y="16" width="428" height="264" rx="6" fill="#120203"/>
+
+    <!-- Bar navigasi mini -->
+    <rect x="30" y="32" width="400" height="22" rx="11" fill="#ffffff" fill-opacity="0.07"/>
+    <circle cx="44" cy="43" r="4" fill="#e10b2c"/>
+    <rect x="58" y="39" width="40" height="8" rx="4" fill="#ffffff" fill-opacity="0.4"/>
+    <g fill="#ffffff" fill-opacity="0.22">
+      <rect x="250" y="40" width="26" height="6" rx="3"/>
+      <rect x="286" y="40" width="30" height="6" rx="3"/>
+      <rect x="326" y="40" width="24" height="6" rx="3"/>
+    </g>
+    <rect x="378" y="38" width="40" height="10" rx="5" fill="#e10b2c"/>
+
+    <!-- Hero mini -->
+    <text x="30" y="124" font-family="Impact, 'Arial Narrow', sans-serif" font-size="46" fill="#ffffff" fill-opacity="0.88" letter-spacing="1">FAUZI</text>
+    <rect x="30" y="138" width="92" height="8" rx="4" fill="#e10b2c"/>
+    <rect x="30" y="158" width="148" height="6" rx="3" fill="#ffffff" fill-opacity="0.24"/>
+    <rect x="30" y="172" width="120" height="6" rx="3" fill="#ffffff" fill-opacity="0.18"/>
+    <rect x="30" y="196" width="72" height="20" rx="10" fill="#e10b2c"/>
+    <rect x="44" y="203" width="44" height="6" rx="3" fill="#ffffff" fill-opacity="0.85"/>
+
+    <!-- Wajah di tengah (siluet) -->
+    <g transform="translate(298 104)">
+      <circle cx="0" cy="0" r="34" fill="#1a0304" stroke="#e10b2c" stroke-opacity="0.45" stroke-width="2"/>
+      <path d="M-52 106c0-44 22-70 52-70s52 26 52 70z" fill="#1a0304" stroke="#e10b2c" stroke-opacity="0.35" stroke-width="2"/>
+      <path d="M-44 28c12-12 26-16 44-16" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+    </g>
+
+    <!-- Kartu ID mini -->
+    <g transform="translate(376 174)">
+      <rect x="0" y="0" width="60" height="80" rx="5" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+      <rect x="8" y="8" width="44" height="44" rx="3" fill="#e10b2c" fill-opacity="0.4"/>
+      <rect x="8" y="58" width="34" height="6" rx="3" fill="#ffffff" fill-opacity="0.4"/>
+      <path d="M30 0v-8" stroke="#e10b2c" stroke-width="4"/>
+    </g>
+
+    <!-- Kartu bawah -->
+    <g transform="translate(30 236)">
+      <rect x="0" y="0" width="88" height="30" rx="5" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+      <rect x="10" y="10" width="34" height="6" rx="3" fill="#e10b2c" fill-opacity="0.8"/>
+      <rect x="104" y="0" width="88" height="30" rx="5" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+      <rect x="114" y="10" width="34" height="6" rx="3" fill="#ffffff" fill-opacity="0.3"/>
+      <rect x="208" y="0" width="88" height="30" rx="5" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+      <rect x="218" y="10" width="34" height="6" rx="3" fill="#ffffff" fill-opacity="0.3"/>
+    </g>
+
+    <!-- Dasar laptop -->
+    <path d="M-30 300h520l18 30H-48z" fill="#1a0304" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+  </g>
+
+  <!-- Ponsel -->
+  <g transform="translate(424 470)">
+    <rect x="0" y="0" width="132" height="250" rx="18" fill="#0d0203" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3"/>
+    <rect x="50" y="10" width="32" height="6" rx="3" fill="#ffffff" fill-opacity="0.2"/>
+    <text x="14" y="66" font-family="Impact, 'Arial Narrow', sans-serif" font-size="24" fill="#ffffff" fill-opacity="0.85">HALO</text>
+    <rect x="14" y="78" width="52" height="6" rx="3" fill="#e10b2c"/>
+    <g fill="#ffffff" fill-opacity="0.2">
+      <rect x="14" y="98" width="104" height="5" rx="2.5"/>
+      <rect x="14" y="110" width="84" height="5" rx="2.5"/>
+      <rect x="14" y="122" width="94" height="5" rx="2.5"/>
+    </g>
+    <rect x="14" y="146" width="104" height="22" rx="6" fill="#e10b2c" fill-opacity="0.85"/>
+    <rect x="32" y="154" width="68" height="6" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+    <g fill="#ffffff" fill-opacity="0.1">
+      <rect x="14" y="180" width="104" height="26" rx="5"/>
+      <rect x="14" y="212" width="104" height="26" rx="5"/>
+    </g>
+    <rect x="24" y="188" width="60" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.28"/>
+    <rect x="24" y="220" width="48" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.28"/>
+  </g>
+
+  <!-- Ornamen -->
+  <g fill="none" stroke="#e10b2c" stroke-opacity="0.35">
+    <circle cx="88" cy="132" r="52" stroke-width="2"/>
+    <circle cx="88" cy="132" r="78" stroke-width="1.5" stroke-dasharray="6 10"/>
+  </g>
+
+  <ellipse cx="300" cy="760" rx="260" ry="16" fill="#000000" fill-opacity="0.34"/>
+</svg>

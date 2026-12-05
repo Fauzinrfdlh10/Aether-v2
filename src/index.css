@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #120203;
+  --color-bg-red: #6e0006;
+  --color-accent: #e10b2c;
+  --color-card: rgb(20 5 6 / 0.46);
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-text: #ffffff;
+  --color-muted: #b9a5a6;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-body: "Outfit", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+  overflow-x: hidden;
+  /* Anchor tidak tertutup navbar kapsul (juga saat reduced-motion aktif) */
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ---------- Latar sementara (dipakai bila pose.mp4 belum ada) ---------- */
+.bg-fallback {
+  background:
+    radial-gradient(ellipse at 50% 45%, #8a0309 0%, #4a0105 45%, #120203 100%);
+}
+
+/* Vignette tipis: wajah di latar tetap jelas */
+.bg-vignette {
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 0%, transparent 42%, rgb(18 2 3 / 0.5) 100%),
+    linear-gradient(to bottom, rgb(10 2 3 / 0.5) 0%, transparent 16%, transparent 76%, rgb(10 2 3 / 0.68) 100%);
+}
+
+/* ---------- Komponen dasar ---------- */
+.card {
+  background: var(--color-card);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 20px;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(225 11 44 / 0.45);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background: rgb(10 2 3 / 0.5);
+  backdrop-filter: blur(8px);
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-muted {
+  background: transparent;
+}
+
+/* ---------- Animasi CSS ---------- */
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.swinging {
+  animation: swing 4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.spinning {
+  animation: spin-slow 12s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .swinging,
+  .spinning {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Kursor khusus: sembunyikan kursor bawaan hanya di perangkat bertitik presisi */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Bayangan teks agar terbaca di atas video tanpa menggelapkan wajah */
+.hero-shadow {
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / 0.55),
+    0 6px 26px rgb(0 0 0 / 0.5);
+}
