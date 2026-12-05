@@ -2,22 +2,26 @@ import { useEffect, useRef } from 'react'
 
 /** Jumlah file di public/frames (frame_0001.webp ... frame_0121.webp). */
 const TOTAL_FILES = 121
-/** Lebar asli frame WebP: kanvas tidak perlu lebih besar dari ini. */
-const FRAME_WIDTH = 1280
+/** Jumlah maksimum frame ter-decode di memori (1 frame 1280x720 sekitar 3,7 MB). */
+const CACHE_LIMIT = 36
+const CACHE_LIMIT_TOUCH = 28
 
-const frameSrc = (index: number) => `/frames/frame_${String(index + 1).padStart(4, '0')}.webp`
+const frameSrc = (index: number) =>
+  `/frames/frame_${String(index + 1).padStart(4, '0')}.webp?v=2`
 
 interface NetworkInformationLike {
   saveData?: boolean
+  effectiveType?: string
 }
 
 /**
  * Latar pose mengikuti scroll.
- * - Frame pertama dimuat & di-decode dulu, sisanya bertahap (konkurensi kecil).
- * - Satu loop requestAnimationFrame; gambar hanya saat frame berubah.
- * - Posisi frame dihaluskan (lerp); bila frame tujuan belum siap dipakai
- *   frame terdekat yang sudah siap (tidak berkedip).
- * - DPR maksimal 1.5; di HP/mode hemat data hanya tiap frame kedua.
+ * - File frame diunduh bertahap sebagai blob (kecil di memori).
+ * - Hanya frame di sekitar posisi aktif yang di-decode (ImageBitmap).
+ * - Satu loop requestAnimationFrame dengan lerp; bila frame tujuan belum siap
+ *   dipakai frame terdekat yang sudah siap (tidak berkedip).
+ * - DPR maksimal 2 di layar sentuh, 1.5 di laptop.
+ * - Hanya mode hemat data / 2g / 3g yang memuat tiap frame kedua.
  */
 export default function ScrollBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -27,24 +31,29 @@ export default function ScrollBackground() {
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    ctx.imageSmoothingQuality = 'low'
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const coarsePointer = window.matchMedia('(pointer: coarse)').matches
     const nav = navigator as Navigator & { connection?: NetworkInformationLike }
-    const saveData = nav.connection?.saveData === true
-    const lite = coarsePointer || window.innerWidth < 768 || saveData
+    const slow =
+      nav.connection?.saveData === true ||
+      /(^|-)[23]g$/.test(nav.connection?.effectiveType ?? '')
+    const touch = coarsePointer || window.innerWidth < 768
+    const maxDpr = touch ? 2 : 1.5
+    const cacheLimit = touch ? CACHE_LIMIT_TOUCH : CACHE_LIMIT
 
-    // Di HP / hemat data: lewati setiap frame kedua.
-    const frameStep = lite && !reduceMotion ? 2 : 1
+    // Hemat data / jaringan lambat: lewati setiap frame kedua.
+    const frameStep = slow ? 2 : 1
     const frameIndices: number[] = []
     for (let i = 0; i < TOTAL_FILES; i += frameStep) frameIndices.push(i)
     if (frameIndices[frameIndices.length - 1] !== TOTAL_FILES - 1) {
       frameIndices.push(TOTAL_FILES - 1)
     }
 
-    const images = new Map<number, HTMLImageElement>()
-    const ready = new Set<number>()
+    const blobs = new Map<number, Blob>()
+    const bitmaps = new Map<number, ImageBitmap>()
+    const decoding = new Set<number>()
+    const abort = new AbortController()
     let disposed = false
 
     let cssWidth = 0
@@ -56,9 +65,7 @@ export default function ScrollBackground() {
     let initialized = false
     let raf = 0
     let running = false
-    let lastScrollAt = 0
     let lastDrawAt = 0
-    let lastScrollY = window.scrollY
 
     const measure = () => {
       measuredMax = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0)
@@ -71,9 +78,7 @@ export default function ScrollBackground() {
       if (!force && width === cssWidth && height === cssHeight) return false
       cssWidth = width
       cssHeight = height
-      // DPR dibatasi 1.5 dan tidak melebihi resolusi frame asli (1280px):
-      // cukup tajam, hemat piksel yang harus digambar tiap frame.
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5, FRAME_WIDTH / width)
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
       canvas.width = Math.max(1, Math.round(width * dpr))
       canvas.height = Math.max(1, Math.round(height * dpr))
       lastDrawn = -1
@@ -81,33 +86,79 @@ export default function ScrollBackground() {
     }
 
     const drawFrame = (index: number) => {
-      const img = images.get(index)
-      if (!img || !img.naturalWidth) return
-      const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight)
-      const w = img.naturalWidth * scale
-      const h = img.naturalHeight * scale
+      const img = bitmaps.get(index)
+      if (!img) return
+      const scale = Math.max(canvas.width / img.width, canvas.height / img.height)
+      const w = img.width * scale
+      const h = img.height * scale
+      // Mengubah ukuran canvas mereset pengaturan ini, jadi diset saat menggambar.
+      ctx.imageSmoothingEnabled = true
+      ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h)
       lastDrawn = index
     }
 
-    const nearestReady = (index: number) => {
-      if (ready.has(index)) return index
+    const nearest = (keys: Iterable<number>, index: number) => {
       let best = -1
       let bestDistance = Number.POSITIVE_INFINITY
-      ready.forEach((candidate) => {
+      for (const candidate of keys) {
         const distance = Math.abs(candidate - index)
         if (distance < bestDistance) {
           bestDistance = distance
           best = candidate
         }
-      })
+      }
       return best
     }
 
     const drawNearest = (index: number) => {
-      const pick = nearestReady(index)
+      const pick = nearest(bitmaps.keys(), index)
       if (pick < 0 || pick === lastDrawn) return
       drawFrame(pick)
+    }
+
+    // Urutan prioritas yang pasti (jarak, lalu nomor frame) agar decode dan
+    // pembuangan cache tidak saling membatalkan saat jaraknya seri.
+    const byPriority = (center: number) => (a: number, b: number) =>
+      Math.abs(a - center) - Math.abs(b - center) || a - b
+
+    const trimCache = () => {
+      if (bitmaps.size <= cacheLimit) return
+      const sorted = [...bitmaps.keys()].sort(byPriority(Math.round(current)))
+      for (const key of sorted.slice(cacheLimit)) {
+        bitmaps.get(key)?.close()
+        bitmaps.delete(key)
+      }
+    }
+
+    // Decode frame di sekitar posisi aktif, paling dekat lebih dulu (maks. 3 sekaligus).
+    const decodeAround = () => {
+      const center = Math.round(current)
+      const wanted = [...blobs.keys()]
+        .sort(byPriority(center))
+        .slice(0, cacheLimit)
+      for (const index of wanted) {
+        if (decoding.size >= 3) return
+        const blob = blobs.get(index)
+        if (!blob || bitmaps.has(index) || decoding.has(index)) continue
+        decoding.add(index)
+        createImageBitmap(blob)
+          .then((bitmap) => {
+            if (disposed) {
+              bitmap.close()
+              return
+            }
+            bitmaps.set(index, bitmap)
+            decoding.delete(index)
+            trimCache()
+            drawNearest(Math.round(current))
+            decodeAround()
+          })
+          .catch(() => {
+            decoding.delete(index)
+            blobs.delete(index)
+          })
+      }
     }
 
     const scrollProgress = () => {
@@ -120,12 +171,6 @@ export default function ScrollBackground() {
       if (disposed || !running) return
       raf = requestAnimationFrame(loop)
       const now = performance.now()
-      // Tandai "sedang scroll" hanya bila posisi benar-benar berubah.
-      const scrollY = window.scrollY
-      if (Math.abs(scrollY - lastScrollY) > 0.5) {
-        lastScrollY = scrollY
-        lastScrollAt = now
-      }
       target = scrollProgress() * (TOTAL_FILES - 1)
       if (!initialized) {
         initialized = true
@@ -135,8 +180,9 @@ export default function ScrollBackground() {
         if (Math.abs(target - current) < 0.02) current = target
       }
       const index = Math.round(current)
+      decodeAround()
       // Cukup ~30 gambar/detik: sumber video 24 fps, lebih dari itu mubazir.
-      if (index !== lastDrawn && now - lastDrawAt >= 40) {
+      if (index !== lastDrawn && now - lastDrawAt >= 32) {
         lastDrawAt = now
         drawNearest(index)
       }
@@ -155,29 +201,17 @@ export default function ScrollBackground() {
     }
 
     const loadFrame = async (index: number) => {
-      if (images.has(index)) return
-      const img = new Image()
-      img.decoding = 'async'
-      img.fetchPriority = 'low'
-      images.set(index, img)
-      img.src = frameSrc(index)
+      if (blobs.has(index)) return
       try {
-        if (typeof img.decode === 'function') {
-          await img.decode()
-        } else {
-          await new Promise<void>((resolve, reject) => {
-            img.onload = () => resolve()
-            img.onerror = () => reject(new Error('frame gagal dimuat'))
-          })
-        }
+        const response = await fetch(frameSrc(index), { signal: abort.signal })
+        if (!response.ok) return
+        const blob = await response.blob()
+        if (disposed) return
+        blobs.set(index, blob)
+        decodeAround()
       } catch {
-        images.delete(index)
-        return
+        // Gagal diunduh: frame terdekat yang ada akan dipakai.
       }
-      if (disposed || !img.naturalWidth) return
-      ready.add(index)
-      // Ganti segera bila frame ini lebih dekat ke posisi sekarang.
-      drawNearest(Math.round(current))
     }
 
     const bootstrap = async () => {
@@ -185,7 +219,7 @@ export default function ScrollBackground() {
       measure()
       await loadFrame(0)
       if (disposed) return
-      current = scrollProgress() * (TOTAL_FILES - 1)
+      current = reduceMotion ? 0 : scrollProgress() * (TOTAL_FILES - 1)
       target = current
       initialized = true
       drawNearest(0)
@@ -198,31 +232,12 @@ export default function ScrollBackground() {
       // berebut CPU dengan scroll.
       const rest = frameIndices.filter((index) => index !== 0)
       let cursor = 0
-      const concurrency = lite ? 1 : 2
-      const idle = () =>
-        new Promise<void>((resolve) => {
-          const ric = (
-            window as Window & {
-              requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number
-            }
-          ).requestIdleCallback
-          if (ric) ric(() => resolve(), { timeout: 250 })
-          else setTimeout(resolve, 32)
-        })
-      // Saat pengguna sedang scroll, decode ditunda agar tidak memotong frame.
-      const waitForScrollIdle = async () => {
-        while (!disposed && performance.now() - lastScrollAt < 160) {
-          await new Promise<void>((resolve) => setTimeout(resolve, 60))
-        }
-      }
+      const concurrency = touch ? 3 : 4
       const worker = async () => {
         while (!disposed && cursor < rest.length) {
-          await waitForScrollIdle()
-          if (disposed || cursor >= rest.length) return
           const next = rest[cursor]
           cursor += 1
           await loadFrame(next)
-          await idle()
         }
       }
       await Promise.all(Array.from({ length: concurrency }, worker))
@@ -231,9 +246,8 @@ export default function ScrollBackground() {
     // Di HP, perubahan tinggi saja (address bar) diabaikan; lebar tetap
     // memicu resize (rotasi). Canvas memakai 100lvh sehingga stabil.
     const onResize = () => {
-      lastScrollAt = performance.now()
       measure()
-      if (lite && canvas.clientWidth === cssWidth) return
+      if (touch && canvas.clientWidth === cssWidth) return
       if (sizeCanvas()) drawNearest(Math.round(current))
     }
 
@@ -258,8 +272,10 @@ export default function ScrollBackground() {
       resizeObserver?.disconnect()
       window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', onVisibility)
-      images.clear()
-      ready.clear()
+      abort.abort()
+      bitmaps.forEach((bitmap) => bitmap.close())
+      bitmaps.clear()
+      blobs.clear()
     }
   }, [])
 

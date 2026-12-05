@@ -58,8 +58,8 @@ body {
 /* Vignette tipis: wajah di latar tetap jelas */
 .bg-vignette {
   background:
-    radial-gradient(ellipse at 50% 46%, transparent 0%, transparent 42%, rgb(18 2 3 / 0.5) 100%),
-    linear-gradient(to bottom, rgb(10 2 3 / 0.5) 0%, transparent 16%, transparent 76%, rgb(10 2 3 / 0.68) 100%);
+    radial-gradient(ellipse at 50% 46%, transparent 0%, transparent 55%, rgb(18 2 3 / 0.35) 100%),
+    linear-gradient(to bottom, rgb(10 2 3 / 0.4) 0%, transparent 14%, transparent 80%, rgb(10 2 3 / 0.55) 100%);
 }
 
 /* ---------- Komponen dasar ---------- */
