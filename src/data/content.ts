@@ -101,6 +101,9 @@ export const profile = {
   roles: ['Full Stack Developer', 'Web Designer'],
   about:
     'Saya mahasiswa yang juga bekerja sebagai Full Stack Developer dan Web Designer dengan pengalaman lebih dari dua tahun. Saya membangun website dan aplikasi web dari rancangan antarmuka hingga basis data, dengan fokus pada tampilan yang rapi, performa yang ringan, dan kode yang mudah dirawat. Saya menikmati pekerjaan yang menggabungkan sisi visual dan teknis, serta terbiasa menyelesaikan proyek secara mandiri maupun dalam tim.',
+  /** Versi pendek paragraf "tentang saya" untuk HP: utuh, tidak dipotong. */
+  aboutShort:
+    'Mahasiswa D4 Informatika sekaligus Full Stack Developer dan Web Designer yang membangun website rapi dan ringan.',
   shortQuote: 'Desain yang baik dan kode yang rapi harus berjalan bersama.',
   location: 'Indonesia',
   stats: [

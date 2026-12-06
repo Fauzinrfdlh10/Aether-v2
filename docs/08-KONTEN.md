@@ -17,6 +17,9 @@ mengarang. Section dan menu yang datanya kosong otomatis disembunyikan
   performa yang ringan, dan kode yang mudah dirawat. Saya menikmati pekerjaan yang
   menggabungkan sisi visual dan teknis, serta terbiasa menyelesaikan proyek secara
   mandiri maupun dalam tim.
+- Paragraf pendek untuk HP (satu layar penuh, tidak dipotong) — `aboutShort`:
+  Mahasiswa D4 Informatika sekaligus Full Stack Developer dan Web Designer yang
+  membangun website rapi dan ringan.
 - Kalimat singkat (kotak kanan):
   Desain yang baik dan kode yang rapi harus berjalan bersama.
 - Lokasi: Indonesia

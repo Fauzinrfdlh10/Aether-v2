@@ -30,6 +30,25 @@ function CircularText() {
   )
 }
 
+/** Hentikan animasi CSS (ayunan, teks berputar) saat elemen di luar layar. */
+function useInViewPause<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const [inView, setInView] = useState(true)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0,
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return { ref, inView }
+}
+
+/** Versi ringkas lama untuk tablet (768–1023px): pil mendatar tanpa tali. */
 function CompactIdCard() {
   return (
     <div className="flex items-center gap-2 rounded-[10px] border border-white/15 bg-[rgb(16_3_4_/_0.78)] py-1.5 pr-3 pl-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.4)] backdrop-blur-md">
@@ -55,20 +74,53 @@ function CompactIdCard() {
   )
 }
 
-function FullIdCard() {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(true)
+/** Versi ringkas untuk HP: tali merah pendek + ayunan halus -3° s/d 3°. */
+function HangIdCard() {
+  const { ref, inView } = useInViewPause<HTMLDivElement>()
 
-  // Hentikan ayunan & teks berputar saat kartu tidak terlihat.
-  useEffect(() => {
-    const el = rootRef.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0,
-    })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  return (
+    <div ref={ref} className={`w-[134px] ${inView ? '' : 'anim-paused'}`}>
+      <div className="swinging">
+        {/* Tali merah pendek */}
+        <div aria-hidden="true" className="relative mx-auto h-3.5 w-[3px] rounded-full">
+          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#7a0006] via-accent to-accent" />
+          <div className="absolute inset-y-0 left-[1px] w-[1px] bg-white/25" />
+        </div>
+
+        {/* Klip kartu */}
+        <div
+          aria-hidden="true"
+          className="relative z-10 mx-auto -mt-0.5 h-1.5 w-5 rounded-[2px] border border-white/25 bg-gradient-to-b from-[#3a0004] to-[#1a0001] shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
+        />
+
+        {/* Badan kartu */}
+        <div className="relative z-10 mt-0.5 flex items-center gap-1.5 rounded-[8px] border border-white/15 bg-[rgb(16_3_4_/_0.8)] p-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md">
+          <MediaFrame
+            src="/images/idcard.webp"
+            alt={`Foto ${profile.nickname}`}
+            label="Foto kartu ID"
+            className="aspect-[3/4] w-6 shrink-0"
+          />
+
+          <div className="min-w-0">
+            <p className="text-[7px] font-semibold tracking-[0.14em] text-white/55 uppercase">
+              Portfolio ID
+            </p>
+            <p className="mt-0.5 font-display text-[12px] leading-none tracking-wide uppercase">
+              {profile.nickname}
+            </p>
+            <p className="mt-0.5 text-[7.5px] font-semibold tracking-[0.1em] text-accent-soft uppercase">
+              {profile.profession}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function FullIdCard() {
+  const { ref: rootRef, inView } = useInViewPause<HTMLDivElement>()
 
   return (
     <div ref={rootRef} className={`relative w-[186px] ${inView ? '' : 'anim-paused'}`}>
@@ -137,10 +189,12 @@ function FullIdCard() {
 }
 
 interface IdCardProps {
-  /** Versi kecil untuk HP/tablet: tanpa tali dan teks melingkar. */
-  compact?: boolean
+  /** 'compact' = pil ringkas (tablet), 'hang' = kartu bergantung bertali (HP). */
+  variant?: 'full' | 'compact' | 'hang'
 }
 
-export default function IdCard({ compact = false }: IdCardProps) {
-  return compact ? <CompactIdCard /> : <FullIdCard />
+export default function IdCard({ variant = 'full' }: IdCardProps) {
+  if (variant === 'hang') return <HangIdCard />
+  if (variant === 'compact') return <CompactIdCard />
+  return <FullIdCard />
 }
