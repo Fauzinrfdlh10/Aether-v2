@@ -228,6 +228,26 @@ body {
   }
 }
 
+/* Scroll sangat cepat: animasi dekoratif dijeda agar thread utama fokus ke
+   latar video. Kelas dipasang/dilepas oleh ScrollBackground. */
+html.is-fast-scroll .swinging,
+html.is-fast-scroll .spinning,
+html.is-fast-scroll .marquee-track {
+  animation-play-state: paused !important;
+}
+
+/* Laptop/tablet: blur kaca dimatikan sementara saat scroll cepat agar
+   compositor tidak menghitung ulang backdrop tiap frame. Di HP blur memang
+   sudah dimatikan lewat aturan di atas. */
+@media (min-width: 768px) {
+  html.is-fast-scroll .card,
+  html.is-fast-scroll .backdrop-blur-sm,
+  html.is-fast-scroll .backdrop-blur-md {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Kursor khusus: sembunyikan kursor bawaan hanya di perangkat bertitik presisi */
 html.custom-cursor,
 html.custom-cursor * {
